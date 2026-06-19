@@ -18,6 +18,43 @@
     return "howdy h" + "o".repeat(count);
   }
 
+  // The Web3 Summit "about" page, retold in short cowboy speak.
+  const PHRASES = [
+    "this ain't no conference, pardner.",
+    "it's a workshop fer the next internet.",
+    "saddle up — berlin, june 18-19, 2026.",
+    "we ride at the funkhaus, partner.",
+    "privacy 'n freedom, not control.",
+    "the net oughta serve folks, not fleece 'em.",
+    "no need to fit a category 'round here.",
+    "builders 'n curious varmints all welcome.",
+    "them big platforms rustled yer attention.",
+    "grab the reins on yer own systems.",
+    "decentralize it — no boss in the saddle.",
+    "berlin's got grit: hackers 'n free thinkin'.",
+    "we ride agin surveillance, partner.",
+    "yer agency is yourn — don't fence it in.",
+    "part o' berlin blockchain week, y'all.",
+    "let's wrangle up a better internet.",
+  ];
+
+  // Roughly 1 in 4 hollers is a plain "howdy hoo".
+  const HOWDY_CHANCE = 0.25;
+
+  let lastLine = "";
+
+  // Pick the next thing to say: usually a cowboy-speak phrase, but every now
+  // and then a random "howdy hoo". Avoids repeating the same line twice running.
+  function nextLine() {
+    if (Math.random() < HOWDY_CHANCE) return howdyText();
+    let phrase;
+    do {
+      phrase = PHRASES[randInt(0, PHRASES.length - 1)];
+    } while (phrase === lastLine && PHRASES.length > 1);
+    lastLine = phrase;
+    return phrase;
+  }
+
   // Build a cowsay-style speech bubble whose border hugs the text, with a
   // tail pointing down toward the cowboy below it.
   function buildBubble(text) {
@@ -48,7 +85,7 @@
   }
 
   function greet() {
-    speech.textContent = buildBubble(howdyText());
+    speech.textContent = buildBubble(nextLine());
     speech.classList.add("show");
     moveCowboy();
   }
