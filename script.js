@@ -5,7 +5,7 @@
   const speech = document.getElementById("speech");
 
   const MIN_OS = 2;
-  const MAX_OS = 12;
+  const MAX_OS = 30;
 
   // Random integer in [min, max] inclusive.
   function randInt(min, max) {
@@ -67,4 +67,9 @@
   window.addEventListener("resize", function () {
     if (cowboy.style.left) moveCowboy();
   });
+
+  // On startup the cowboy hollers his opening line in his finest drawl:
+  // "tickle me" in proper cowboy speak.
+  speech.textContent = buildBubble("c'mon an' tickle me, pardner!");
+  speech.classList.add("show");
 })();

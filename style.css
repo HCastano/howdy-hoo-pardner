@@ -22,20 +22,6 @@ body {
   overflow: hidden; /* cowboy roams the whole viewport */
 }
 
-.hint {
-  position: fixed;
-  top: 1rem;
-  left: 50%;
-  transform: translateX(-50%);
-  margin: 0;
-  font-size: 0.95rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  opacity: 0.55;
-  user-select: none;
-  pointer-events: none;
-}
-
 /* The roaming container. JS sets left/top; the transition makes it glide. */
 .cowboy {
   position: absolute;
